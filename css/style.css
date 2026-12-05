@@ -1,0 +1,347 @@
+/* ============================================================================
+   css/style.css — Sistem Desain Executive Bento SMSP (PT MSS Hub Group Indonesia)
+   Standar: ui-ux-pro-max • gas-instant-ux • Mesin Cetak Presisi A4/F4 16 Baris
+   ============================================================================ */
+
+:root {
+  --navy-primary: #14213D;
+  --navy-hero-end: #1B2E5A;
+  --navy-showcase: #1E2B4D;
+  --gold-accent: #FDD275;
+  --gold-heritage: #C9A24B;
+  --gold-deep: #8A6A1F;
+  --bg-canvas: #F7F9FC;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F2F4F7;
+  --text-main: #1F2937;
+  --text-muted: #4B5563;
+  --border-line: #E5E7EB;
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --card: var(--bg-card);
+  --subtle: var(--bg-subtle);
+  --ink: var(--text-main);
+  --ink-2: var(--text-muted);
+  --line: var(--border-line);
+}
+
+/* Mode Gelap (Dark Mode) */
+html.dark {
+  --bg-canvas: #0F172A;
+  --bg-card: #1E293B;
+  --bg-subtle: #273549;
+  --text-main: #F1F5F9;
+  --text-muted: #94A3B8;
+  --border-line: #334155;
+  --gold-deep: #FDD275;
+}
+
+/* Preset Tema Pilihan (White-Label 20 Tema — Sampel Utama CSS Variabel) */
+[data-theme="emerald-gold"] { --navy-primary: #1B4332; --navy-hero-end: #2D6A4F; --navy-showcase: #143628; }
+[data-theme="royal-indigo"] { --navy-primary: #1E1B4B; --navy-hero-end: #312E81; --navy-showcase: #26235C; }
+[data-theme="maroon-heritage"] { --navy-primary: #4A1525; --navy-hero-end: #6B1D35; --navy-showcase: #3B101D; }
+[data-theme="slate-corporate"] { --navy-primary: #0F172A; --navy-hero-end: #1E293B; --navy-showcase: #172135; }
+[data-theme="teal-industrial"] { --navy-primary: #134E4A; --navy-hero-end: #115E59; --navy-showcase: #0F3F3C; }
+[data-theme="ocean-sapphire"] { --navy-primary: #0C4A6E; --navy-hero-end: #0369A1; --navy-showcase: #083854; }
+[data-theme="charcoal-bronze"] { --navy-primary: #1C1917; --navy-hero-end: #292524; --navy-showcase: #23201E; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 22;
+  user-select: none;
+  vertical-align: middle;
+}
+.icon-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 22;
+}
+
+/* 10 Corak Latar SVG Ringan (White-Label Background Patterns) */
+body[data-pattern="titik"] {
+  background-image: radial-gradient(rgba(20, 33, 61, 0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+body[data-pattern="kisi"] {
+  background-image: linear-gradient(to right, rgba(20, 33, 61, 0.04) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(20, 33, 61, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+body[data-pattern="diagonal"] {
+  background-image: repeating-linear-gradient(45deg, rgba(201, 162, 75, 0.03) 0, rgba(201, 162, 75, 0.03) 1px, transparent 0, transparent 50%);
+  background-size: 18px 18px;
+}
+body[data-pattern="batik-kawung"] {
+  background-image: radial-gradient(circle at 12px 12px, rgba(201, 162, 75, 0.06) 2px, transparent 3px),
+                    radial-gradient(circle at 0 0, rgba(20, 33, 61, 0.04) 8px, transparent 9px);
+  background-size: 24px 24px;
+}
+body[data-pattern="mega-mendung"] {
+  background-image: radial-gradient(ellipse at top, rgba(27, 46, 90, 0.05), transparent 65%);
+}
+
+/* Aksesibilitas Fokus Keyboard (CRITICAL — ui-ux-pro-max) */
+:focus-visible {
+  outline: 2px solid var(--gold-deep) !important;
+  outline-offset: 2px;
+}
+.bg-navy-surface :focus-visible {
+  outline: 2px solid var(--gold-accent) !important;
+}
+
+/* Target Sentuh & Anti-Zoom Safari iOS pada Layar Ponsel (CRITICAL) */
+button, .btn-touch, [role="button"] {
+  min-height: 44px;
+  transition: transform 150ms ease, opacity 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+@media (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important; /* Mencegah auto-zoom paksa di Safari iOS */
+  }
+}
+
+/* Transisi Instan SPA & Reduced Motion */
+.spa-view {
+  animation: fadeSlideIn 160ms ease-out;
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, .spa-view { animation: none !important; transition: none !important; }
+}
+
+/* Skeleton Shimmer Berdimensi Tetap (CLS < 0.1) */
+.skeleton {
+  background: linear-gradient(90deg, #E5E7EB 25%, #F3F4F6 50%, #E5E7EB 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s infinite linear;
+  border-radius: 8px;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Kartu & Tabel Padat */
+.bento-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-card);
+  box-shadow: 0 2px 8px rgba(20, 33, 61, 0.04);
+}
+.bento-card-hover:hover {
+  box-shadow: 0 6px 18px rgba(20, 33, 61, 0.09);
+  transform: translateY(-2px);
+}
+
+.smsp-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.smsp-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-align: center;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border-line);
+}
+.smsp-table tbody td {
+  padding: 11px 12px;
+  font-size: 13.5px;
+  border-bottom: 1px solid var(--border-line);
+  vertical-align: middle;
+}
+.smsp-table tbody tr:nth-child(even) {
+  background-color: rgba(242, 244, 247, 0.45);
+}
+.smsp-table tbody tr:hover {
+  background-color: rgba(219, 234, 254, 0.35);
+}
+.smsp-table tbody tr.row-over-quota {
+  background-color: #FEF2F2 !important;
+  border-left: 4px solid #DC2626;
+}
+
+/* Lencana Status Semantik (Selalu Ikon + Teks) */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill-success { background: #DCFCE7; color: #15803D; }
+.pill-warning { background: #FEF3C7; color: #B45309; }
+.pill-danger  { background: #FEE2E2; color: #B91C1C; }
+.pill-info    { background: #DBEAFE; color: #1D4ED8; }
+.pill-gold    { background: #FEF3C7; color: #8A6A1F; }
+.pill-neutral { background: #F1F5F9; color: #475569; }
+
+/* Sidebar Berkurva Khas Referensi (Curved Brand Header Sidebar) */
+.sidebar-brand-shell {
+  background-color: var(--navy-primary);
+}
+.sidebar-curved-sheet {
+  background-color: var(--bg-card);
+  border-radius: 22px 22px 0 0;
+}
+
+/* Popup Bukti Pembayaran Mandiri di Body (Prinsip 12 gas-tagihan-pembayaran) */
+.smsp-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: rgba(15, 23, 42, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* ============================================================================
+   MESIN CETAK PRESISI KERTAS (A4, F4 215x330mm, Margin Narrow 1.27cm, 16 Baris)
+   ============================================================================ */
+.print-preview-stage {
+  background: #CBD5E1;
+  padding: 20px;
+  border-radius: 12px;
+  overflow: auto;
+  max-height: 76vh;
+}
+.print-page-sheet {
+  background: #FFFFFF;
+  color: #000000;
+  margin: 0 auto 20px auto;
+  padding: 12.7mm; /* Bawaan Terkunci: Margin Narrow 1,27 cm */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  position: relative;
+  font-family: 'Inter', Arial, sans-serif;
+  box-sizing: border-box;
+}
+.print-page-sheet.paper-A4.landscape  { width: 297mm; min-height: 210mm; }
+.print-page-sheet.paper-A4.portrait   { width: 210mm; min-height: 297mm; }
+.print-page-sheet.paper-F4.landscape  { width: 330mm; min-height: 215mm; }
+.print-page-sheet.paper-F4.portrait   { width: 215mm; min-height: 330mm; }
+
+.print-official-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.5px;
+  color: #000;
+}
+.print-official-table th,
+.print-official-table td {
+  border: 1px solid #111827;
+  padding: 4px 6px;
+  line-height: 1.25;
+}
+.print-official-table th {
+  background: #F1F5F9;
+  font-weight: 700;
+  text-align: center; /* Aturan Baku: Seluruh Judul Kolom Rata Tengah */
+}
+.print-cell-center { text-align: center !important; }
+.print-cell-shrink { font-size: 9.2px; line-height: 1.15; }
+
+/* Kisi Laporan Foto 2 Kolom x 3 Baris = Maksimal 6 Foto / Halaman */
+.print-photo-grid-2x3 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+.print-photo-box {
+  border: 1px solid #334155;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #FFF;
+  break-inside: avoid;
+}
+.print-photo-box img {
+  width: 100%;
+  height: 58mm;
+  object-fit: cover;
+  display: block;
+}
+.print-photo-caption {
+  padding: 5px 8px;
+  font-size: 9.5px;
+  border-top: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #0F172A;
+}
+
+.print-audit-footer {
+  margin-top: 10px;
+  padding-top: 5px;
+  border-top: 1px dashed #94A3B8;
+  font-size: 8.5px;
+  color: #475569;
+  display: flex;
+  justify-content: space-between;
+}
+
+@media print {
+  @page {
+    margin: 12.7mm;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  #smsp-print-root, #smsp-print-root * {
+    visibility: visible !important;
+  }
+  #smsp-print-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #FFF;
+  }
+  .print-page-sheet {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: auto !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .print-page-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}

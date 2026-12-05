@@ -1,0 +1,25 @@
+{
+  "name": "SMSP — Sistem Manajemen Siswa Pelatihan",
+  "short_name": "SMSP",
+  "description": "Platform Terpadu Manajemen Siswa Pelatihan, Absensi GPS, Dokumen Resmi Ber-QR, Psikotes, & Tagihan Siswa — PT MSS Hub Group Indonesia",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14213D",
+  "theme_color": "#14213D",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html class="scroll-smooth light" lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SMSP — PT MSS Hub Group Indonesia | Sistem Manajemen Siswa Pelatihan</title>
+  <meta name="description" content="Sistem Manajemen Siswa Pelatihan (SMSP) terpadu — Pendaftaran Mandiri OCR, Absensi GPS, Laporan Foto 2x3, Psikotes, Tagihan Siswa, & Sertifikat QR."/>
+  <meta name="theme-color" content="#14213D"/>
+  <link rel="manifest" href="./manifest.json"/>
+  <link rel="icon" type="image/png" href="./icon-192.png"/>
+  <link rel="apple-touch-icon" href="./icon-192.png"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#000a24",
+            "primary-container": "#14213d",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#7c89aa",
+            "primary-fixed": "#d9e2ff",
+            "primary-fixed-dim": "#b9c6ea",
+            "on-primary-fixed-variant": "#3a4664",
+            "secondary": "#795902",
+            "secondary-container": "#fdd275",
+            "secondary-fixed": "#ffdf9e",
+            "secondary-fixed-dim": "#ebc166",
+            "gold-heritage": "#C9A24B",
+            "gold-deep": "#8A6A1F",
+            "hero-gradient-end": "#1B2E5A",
+            "dark-showcase": "#1E2B4D",
+            "surface": "#f7f9fc",
+            "background": "#f7f9fc",
+            "surface-white": "#FFFFFF",
+            "surface-dark-sidebar": "#1E293B",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f2f4f7",
+            "surface-container": "#eceef1",
+            "surface-container-high": "#e6e8eb",
+            "border-subtle": "#E5E7EB",
+            "text-primary": "#1F2937",
+            "text-secondary": "#4B5563",
+            "outline": "#75777e",
+            "outline-variant": "#c5c6ce",
+            "active-bg": "#DBEAFE",
+            "active-text": "#1D4ED8",
+            "success-bg": "#DCFCE7",
+            "success-text": "#15803D",
+            "warning-bg": "#FEF3C7",
+            "warning-text": "#B45309",
+            "danger-bg": "#FEE2E2",
+            "danger-text": "#B91C1C",
+            "draft-bg": "#F1F5F9",
+            "draft-text": "#475569"
+          },
+          fontFamily: {
+            "heading": ["Plus Jakarta Sans", "Inter", "sans-serif"],
+            "sans": ["Inter", "sans-serif"],
+            "mono": ["JetBrains Mono", "ui-monospace", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./css/style.css"/>
+</head>
+<body data-pattern="polos" class="bg-surface text-text-primary antialiased selection:bg-secondary-container selection:text-primary-container">
+
+  <!-- Kontainer Utama SPA (Navigasi 0ms Tanpa Reload) -->
+  <div id="app-root" class="min-h-screen flex flex-col">
+    <div class="min-h-screen flex items-center justify-center bg-primary-container text-on-primary">
+      <div class="text-center space-y-3 px-6">
+        <div class="w-12 h-12 mx-auto rounded-xl bg-secondary-container text-primary-container flex items-center justify-center font-heading font-extrabold text-xl">S</div>
+        <p class="font-heading font-bold text-lg">Memuat Sistem Manajemen Siswa Pelatihan…</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast & Modal Portal Global -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[9995] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+  <div id="modal-root"></div>
+
+  <!-- Urutan Skrip Modular (Path Relatif ./ agar 100% aman di GitHub Pages & Domain Kustom) -->
+  <script src="./js/config.js"></script>
+  <script src="./js/api-store.js"></script>
+  <script src="./js/ai-setup.js"></script>
+  <script src="./js/doc-print.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
